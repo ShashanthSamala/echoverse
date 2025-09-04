@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoVerse - AI-Powered Text & Audio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="background-overlay"></div>
+    
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Left Sidebar - Navigation -->
+        <nav class="sidebar left-sidebar glass-card">
+            <div class="sidebar-header">
+                <h1 class="app-title">EchoVerse</h1>
+                <p class="app-subtitle">AI Text & Audio</p>
+            </div>
+            
+            <div class="nav-menu">
+                <button class="nav-item active" data-section="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Home</span>
+                </button>
+                <button class="nav-item" data-section="rewrite">
+                    <span class="nav-icon">✏️</span>
+                    <span class="nav-text">Rewrite</span>
+                </button>
+                <button class="nav-item" data-section="synthesize">
+                    <span class="nav-icon">🎵</span>
+                    <span class="nav-text">Synthesize</span>
+                </button>
+                <button class="nav-item" data-section="play">
+                    <span class="nav-icon">▶️</span>
+                    <span class="nav-text">Play</span>
+                </button>
+                <button class="nav-item" data-section="download">
+                    <span class="nav-icon">⬇️</span>
+                    <span class="nav-text">Download</span>
+                </button>
+                <button class="nav-item" data-section="about">
+                    <span class="nav-icon">ℹ️</span>
+                    <span class="nav-text">About</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Panel -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <div id="home-section" class="content-section active">
+                <div class="main-header">
+                    <h2 class="section-title">Transform Your Text</h2>
+                    <p class="section-subtitle">Rewrite and synthesize with AI power</p>
+                </div>
+                
+                <!-- Text Input Area -->
+                <div class="input-container glass-card">
+                    <div class="input-header">
+                        <span class="input-label">Your Text</span>
+                        <div class="input-stats">
+                            <span class="char-count">0/3000</span>
+                            <span class="duration-estimate">~0s audio</span>
+                        </div>
+                    </div>
+                    <textarea 
+                        id="main-text-input" 
+                        class="main-textarea" 
+                        placeholder="Enter or paste your text here... (max 3000 characters)"
+                        maxlength="3000"
+                    ></textarea>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="rewrite-btn" class="action-btn rewrite-btn">
+                        <span class="btn-icon">✏️</span>
+                        <span>Rewrite</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button id="synthesize-btn" class="action-btn synthesize-btn">
+                        <span class="btn-icon">🎵</span>
+                        <span>Synthesize</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button id="play-btn" class="action-btn play-btn" disabled>
+                        <span class="btn-icon">▶️</span>
+                        <span>Play</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button id="download-btn" class="action-btn download-btn" disabled>
+                        <span class="btn-icon">⬇️</span>
+                        <span>Download</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+
+                <!-- Rewritten Text Display -->
+                <div id="rewritten-text-container" class="rewritten-container glass-card hidden">
+                    <div class="rewritten-header">
+                        <h3>Rewritten Text</h3>
+                        <button id="use-rewritten" class="use-btn">Use This Version</button>
+                    </div>
+                    <div id="rewritten-text" class="rewritten-text"></div>
+                </div>
+            </div>
+
+            <!-- Other Sections -->
+            <div id="rewrite-section" class="content-section">
+                <div class="feature-page">
+                    <h2>Text Rewriting</h2>
+                    <p>Transform your text with AI-powered rewriting capabilities.</p>
+                </div>
+            </div>
+
+            <div id="synthesize-section" class="content-section">
+                <div class="feature-page">
+                    <h2>Speech Synthesis</h2>
+                    <p>Convert your text to natural-sounding speech.</p>
+                </div>
+            </div>
+
+            <div id="play-section" class="content-section">
+                <div class="feature-page">
+                    <h2>Audio Playback</h2>
+                    <p>Listen to your generated audio with waveform visualization.</p>
+                </div>
+            </div>
+
+            <div id="download-section" class="content-section">
+                <div class="feature-page">
+                    <h2>Download Audio</h2>
+                    <p>Save your generated audio files as MP3.</p>
+                </div>
+            </div>
+
+            <div id="about-section" class="content-section">
+                <div class="feature-page">
+                    <h2>About EchoVerse</h2>
+                    <p>EchoVerse combines cutting-edge AI technology with beautiful design to revolutionize how you work with text and audio.</p>
+                    <div class="features-list">
+                        <div class="feature-item">✨ AI-powered text rewriting</div>
+                        <div class="feature-item">🎵 Natural speech synthesis</div>
+                        <div class="feature-item">📱 Beautiful glassmorphism design</div>
+                        <div class="feature-item">🌈 Vibrant neon aesthetics</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Activity Feed -->
+        <aside class="sidebar right-sidebar glass-card">
+            <div class="sidebar-header">
+                <h3 class="activity-title">Recent Audio</h3>
+                <span class="activity-count">0 items</span>
+            </div>
+            
+            <div id="activity-feed" class="activity-feed">
+                <div class="empty-state">
+                    <div class="empty-icon">🎵</div>
+                    <p>No audio generated yet</p>
+                    <span>Generate your first audio to see it here</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Audio Player Modal -->
+    <div id="audio-player-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3 id="audio-title">Audio Player</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="audio-player">
+                <audio id="audio-element" controls></audio>
+                <div class="waveform-container">
+                    <canvas id="waveform-canvas" width="400" height="100"></canvas>
+                </div>
+                <div class="player-controls">
+                    <button id="player-play-btn" class="player-btn">▶️</button>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="current-time">0:00</span>
+                            <span id="total-time">0:00</span>
+                        </div>
+                    </div>
+                    <button id="player-download-btn" class="player-btn">⬇️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Processing...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

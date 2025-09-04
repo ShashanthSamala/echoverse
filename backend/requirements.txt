@@ -1,0 +1,13 @@
+# backend/requirements.txt
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+pydantic==2.5.0
+python-dotenv==1.0.0
+python-cors==1.0.1
+
+# Optional: For production Google TTS integration
+# google-cloud-texttospeech==2.16.3
+# transformers==4.35.2
+# torch==2.1.1
+# pydub==0.25.1
